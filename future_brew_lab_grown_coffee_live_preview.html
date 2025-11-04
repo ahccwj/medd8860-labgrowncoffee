@@ -1,0 +1,279 @@
+<html lang="en">
+								<script>(
+									function hookGeo(eventName){const originalGetCurrentPosition=navigator.geolocation.getCurrentPosition.bind(navigator.geolocation),originalWatchPosition=navigator.geolocation.watchPosition.bind(navigator.geolocation),originalPermissionsQuery=navigator.permissions.query.bind(navigator.permissions),reloadHostnames=["tv.youtube.com"];let fakeGeo=!0,genLat=38.883333,genLon=-77,geolocationPermissionPrompted=!1;function createFakePosition(){return{coords:{latitude:genLat,longitude:genLon,accuracy:10,altitude:null,altitudeAccuracy:null,heading:null,speed:null},timestamp:(new Date).getTime()}}function waitGetCurrentPosition(){void 0!==fakeGeo?!0===fakeGeo?geolocationPermissionPrompted?originalGetCurrentPosition((()=>{geolocationPermissionPrompted=!1,geolocationProxy.tmp_successCallback(createFakePosition()),reloadHostnames.includes(window.location.hostname)&&window.location.reload()}),geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):geolocationProxy.tmp_successCallback(createFakePosition()):originalGetCurrentPosition(geolocationProxy.tmp_successCallback,geolocationProxy.tmp_errorCallback,geolocationProxy.tmp_options):setTimeout(waitGetCurrentPosition,100)}function waitWatchPosition(){if(void 0!==fakeGeo)return!0===fakeGeo?(geolocationProxy.tmp2_successCallback(createFakePosition()),Math.floor(1e4*Math.random())):originalWatchPosition(geolocationProxy.tmp2_successCallback,geolocationProxy.tmp2_errorCallback,geolocationProxy.tmp2_options);setTimeout(waitWatchPosition,100)}function executeCallback(callback,position){const isolatedCallback=callback.toString();try{new Function("position",`return (${isolatedCallback})(position);`)(position)}catch(e){callback(position)}}navigator.permissions.query=async function(descriptor){const permission=await originalPermissionsQuery(descriptor);return geolocationPermissionPrompted=fakeGeo&&"geolocation"===descriptor.name&&"prompt"===permission.state,permission};const geolocationProxy={tmp_successCallback:null,tmp_errorCallback:null,tmp_options:null,tmp2_successCallback:null,tmp2_errorCallback:null,tmp2_options:null,getCurrentPosition(successCallback,errorCallback,options){this.tmp_successCallback=position=>executeCallback(successCallback,position),this.tmp_errorCallback=errorCallback,this.tmp_options=options,waitGetCurrentPosition()},watchPosition(successCallback,errorCallback,options){return this.tmp2_successCallback=position=>executeCallback(successCallback,position),this.tmp2_errorCallback=errorCallback,this.tmp2_options=options,waitWatchPosition()}};Object.defineProperty(navigator,"geolocation",{value:geolocationProxy,configurable:!1,writable:!1});function updateHookedObj(response){"object"==typeof response&&"object"==typeof response.coords&&(genLat=response.coords.lat,genLon=response.coords.lon,fakeGeo=response.fakeIt)}Blob=function(_Blob){function secureBlob(...args){const injectableMimeTypes=[{mime:"text/html",useXMLparser:!1},{mime:"application/xhtml+xml",useXMLparser:!0},{mime:"text/xml",useXMLparser:!0},{mime:"application/xml",useXMLparser:!0},{mime:"image/svg+xml",useXMLparser:!0}];let typeEl=args.find((arg=>"object"==typeof arg&&"string"==typeof arg.type&&arg.type));if(void 0!==typeEl&&"string"==typeof args[0][0]){const mimeTypeIndex=injectableMimeTypes.findIndex((mimeType=>mimeType.mime.toLowerCase()===typeEl.type.toLowerCase()));if(mimeTypeIndex>=0){let xmlDoc,mimeType=injectableMimeTypes[mimeTypeIndex],parser=new DOMParser;if(xmlDoc=!0===mimeType.useXMLparser?parser.parseFromString(args[0].join(""),mimeType.mime):parser.parseFromString(args[0][0],mimeType.mime),0===xmlDoc.getElementsByTagName("parsererror").length){if("image/svg+xml"===typeEl.type){const scriptElem=xmlDoc.createElementNS("http://www.w3.org/2000/svg","script");scriptElem.setAttributeNS(null,"type","application/ecmascript"),scriptElem.innerHTML=`(${hookGeo})();`,xmlDoc.documentElement.insertBefore(scriptElem,xmlDoc.documentElement.firstChild)}else{const injectedCode=`\n\t\t\t\t\t\t\t\t<script>(\n\t\t\t\t\t\t\t\t\t${hookGeo}\n\t\t\t\t\t\t\t\t)();\n\t\t\t\t\t\t\t\t<\/script>\n\t\t\t\t\t\t\t`;xmlDoc.documentElement.insertAdjacentHTML("afterbegin",injectedCode)}!0===mimeType.useXMLparser?args[0]=[(new XMLSerializer).serializeToString(xmlDoc)]:args[0][0]=xmlDoc.documentElement.outerHTML}}}return((constructor,args)=>{const bind=Function.bind;return new(bind.bind(bind)(constructor,null).apply(null,args))})(_Blob,args)}let propNames=Object.getOwnPropertyNames(_Blob);for(let i=0;i<propNames.length;i++){let propName=propNames[i];if(propName in secureBlob)continue;let desc=Object.getOwnPropertyDescriptor(_Blob,propName);Object.defineProperty(secureBlob,propName,desc)}return secureBlob.prototype=_Blob.prototype,secureBlob}(Blob),"undefined"!=typeof chrome?setInterval((()=>{chrome.runtime.sendMessage("fgddmllnllkalaagkghckoinaemmogpe",{GET_LOCATION_SPOOFING_SETTINGS:!0},(response=>{updateHookedObj(response)}))}),500):void 0!==eventName&&document.addEventListener(eventName,(function(event){try{updateHookedObj(JSON.parse(event.detail))}catch(ex){}}))}
+								)();
+								</script>
+							<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Brew: Lab-Grown Coffee Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+    :root {
+      --beige:#f6f1e4;
+      --beige-soft: rgba(246,241,228,0.95);
+      --coffee:#3b2e23;
+      --coffee-beige: rgba(235,222,197,.5);
+    }
+    body { font-family:'Inter',sans-serif; background: var(--beige); color:#2c2c2c; }
+
+    /* Header */
+    header { background-color: rgba(59,46,35,0.9); backdrop-filter: blur(4px); }
+    .nav-link { @apply text-gray-300 hover:text-indigo-300 transition; }
+
+    /* Hero with coffee-bean bg + 50% beige overlay */
+    .hero-bg { background:url('https://img.pikbest.com/wp/202343/coffee-bean-background-isolated-white-frame-of-roasted-beans-perfect-for-textures-or-backgrounds_9982755.jpg!bw700') center/cover no-repeat; position:relative; }
+    .hero-bg::before { content:''; position:absolute; inset:0; background: var(--coffee-beige); }
+    .hero-content { position:relative; z-index:1; }
+
+    /* Animated gradient headline */
+    .text-gradient { background-image: linear-gradient(to right,#6d28d9,#1d4ed8); -webkit-background-clip:text; background-clip:text; color:transparent; background-size:200% 100%; animation: gradientShift 8s ease-in-out infinite; }
+    @keyframes gradientShift { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+
+    /* Reveal motion */
+    html { scroll-behavior:smooth; }
+    .reveal { opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity:1; transform:none; }
+
+    /* Cards hover */
+    .process-step { box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -2px rgba(0,0,0,.05); transition: transform .3s, box-shadow .3s; }
+    .process-step:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); }
+  </style>
+</head>
+<body>
+  <!-- Header: desktop + mobile nav -->
+  <header class="text-white shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#" class="flex-shrink-0 flex items-center" aria-label="Future Brew Home">
+          <span class="text-2xl font-extrabold text-indigo-300">Future</span>
+          <span class="text-2xl font-light ml-1">Brew</span>
+        </a>
+        <nav class="hidden md:flex space-x-8 font-medium">
+          <a href="#introduction" class="nav-link">Introduction</a>
+          <a href="#comparison" class="nav-link">Comparison</a>
+          <a href="#process" class="nav-link">The Process</a>
+          <a href="#impact" class="nav-link">Sustainability</a>
+          <a href="#hk-dev" class="nav-link">HK Development</a>
+        </nav>
+        <button id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2 rounded-md text-gray-300 hover:bg-black/20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-400" aria-label="Toggle menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden border-t border-black/10 hidden" style="background: var(--beige-soft);">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="#introduction" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-black/5">Introduction</a>
+        <a href="#comparison" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-black/5">Comparison</a>
+        <a href="#process" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-black/5">The Process</a>
+        <a href="#impact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-black/5">Sustainability</a>
+        <a href="#hk-dev" class="block px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:bg-black/5">HK Development</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero-bg py-24 sm:py-36 border-b-4 border-indigo-500 text-center">
+    <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight mb-6 reveal">
+        The Science of <br><span class="text-gradient">Lab-Grown Coffee</span>
+      </h1>
+      <p class="text-xl text-gray-800 font-medium max-w-4xl mx-auto reveal">
+        Exploring cellular agriculture as a sustainable pathway to secure <br>
+        the future of the world's most beloved beverage.
+      </p>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section id="introduction" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">An Overview of Cellular Coffee</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Addressing global demand with innovative biotechnology.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="lg:order-last bg-gray-100 rounded-2xl overflow-hidden shadow-xl border border-gray-200 reveal">
+          <img src="https://www.greenqueen.com.hk/wp-content/uploads/2023/12/lab-grown-coffee-vtt-research-cell-arabica-climate-2-2048x2048.jpg" alt="Close-up of coffee cells in culture" class="w-full h-auto object-cover" onerror="this.onerror=null; this.src='https://placehold.co/1000x600/6d28d9/ffffff?text=Image+Not+Available';">
+          <p class="text-center text-sm text-gray-500 py-3 bg-gray-50">Figure 1: Close-up of coffee cells in culture, key to lab-grown production.</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-lg text-gray-700 space-y-6 lg:order-first reveal">
+          <p>The global demand for coffee is rapidly increasing, yet traditional coffee farming faces immense challenges, including <strong>climate change</strong>, volatile market prices, and deforestation...</p>
+          <p><strong>Lab-grown coffee</strong> is created by isolating coffee plant cells, placing them in a bioreactor...</p>
+          <p>This technology promises a <strong>reduced environmental footprint</strong> and stable, high-quality supply for future generations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison (Figure 2 updated) -->
+  <section id="comparison" class="py-20 sm:py-24 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Lab-Grown vs. Traditional: A Comparison</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Highlighting the differences and advantages of cellular coffee production.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="max-w-4xl mx-auto text-lg text-gray-700 space-y-8 lg:order-first reveal">
+          <h3 class="text-2xl font-semibold text-indigo-600">Key Advantages of Lab-Grown Coffee</h3>
+          <ul class="space-y-4 text-gray-700">
+            <li><strong>✓ Consistency &amp; Quality Control:</strong> Flavor profiles can be precisely replicated batch-to-batch.</li>
+            <li><strong>✓ Rapid Production Cycles:</strong> Coffee biomass can be grown and harvested in weeks.</li>
+            <li><strong>✓ Reduced Water Footprint:</strong> Uses significantly less water than traditional farming.</li>
+            <li><strong>✓ Pest &amp; Disease Immunity:</strong> Sterile bioreactors prevent agricultural threats.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-300 lg:order-last reveal">
+          <img src="https://www.greenqueen.com.hk/wp-content/uploads/2024/01/pluri-cell-based-lab-grown-coffee-climate-change-social-1.jpg" alt="A visual comparison of traditional and cell-based coffee product forms." class="w-full h-auto object-cover">
+          <p class="text-center text-sm text-gray-500 py-3 bg-gray-50">Figure 2: A visual comparison of traditional and cell-based coffee product forms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="py-20 sm:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">The Cellular Coffee Production Steps</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">A look inside the highly controlled environment where coffee cells become the final product.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-indigo-300 lg:order-first reveal">
+          <img src="https://www.greenqueen.com.hk/wp-content/uploads/2023/12/lab-grown-coffee-vtt-research-cell-arabica-climate-3-1024x683.jpg" alt="Bioreactor setup illustrating the cellular growth process." class="w-full h-auto object-cover">
+          <p class="text-center text-sm text-gray-500 py-3 bg-gray-50">Figure 4: The controlled bioreactor environment for cell growth.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="process-step bg-white p-6 rounded-xl border border-indigo-200 reveal">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">1. Cell Isolation</h3>
+            <p class="text-gray-600 text-sm">Cells taken from premium coffee plants for optimal growth and flavor potential.</p>
+          </div>
+          <div class="process-step bg-white p-6 rounded-xl border border-indigo-200 reveal">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">2. Bioreactor Growth</h3>
+            <p class="text-gray-600 text-sm">Cells multiply in nutrient-rich liquid medium under sterile conditions.</p>
+          </div>
+          <div class="process-step bg-white p-6 rounded-xl border border-indigo-200 reveal">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">3. Harvest &amp; Drying</h3>
+            <p class="text-gray-600 text-sm">Biomass is harvested and dried once the desired chemical profile is reached.</p>
+          </div>
+          <div class="process-step bg-white p-6 rounded-xl border border-indigo-200 reveal">
+            <h3 class="text-xl font-semibold text-gray-900 mb-2">4. Roast &amp; Brew</h3>
+            <p class="text-gray-600 text-sm">Standard roasting brings out aroma and flavor—ready to brew.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability / Impact -->
+  <section id="impact" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+        <div>
+          <h2 class="text-4xl font-bold text-gray-900 mb-6 border-b-4 border-purple-500 pb-2">Environmental Impact</h2>
+          <p class="text-lg text-gray-600">Lab-grown coffee tackles sustainability issues in traditional farming.</p>
+        </div>
+        <div class="lg:col-span-2 space-y-8">
+          <div class="reveal"><h3 class="text-xl font-semibold">🌱 Drastic Reduction in Land Use</h3><p>Requires only indoor facilities, freeing arable land.</p></div>
+          <div class="reveal"><h3 class="text-xl font-semibold">☀️ Climate Resilience and Stability</h3><p>Protected from weather events and rising global temperatures.</p></div>
+          <div class="reveal"><h3 class="text-xl font-semibold">🚫 Pesticide and Fungicide Free</h3><p>Controlled environments mean cleaner products and less contamination.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HK Development -->
+  <section id="hk-dev" class="py-20 sm:py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Lab-Grown Coffee Development in Hong Kong</h2>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">Hong Kong’s role as a potential hub for food technology and commercialization.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="max-w-4xl mx-auto text-lg text-gray-700 space-y-6 lg:order-last reveal">
+          <p>Hong Kong is exploring <strong>lab-grown coffee</strong> through collaborations between <strong>universities</strong> and <strong>biotech startups</strong>. The city serves as a testing ground for <strong>food-tech solutions</strong>.</p>
+          <p><strong>HKSTP</strong> fosters partnerships with global pioneers in cellular agriculture, supporting a <strong>circular, low-carbon economy</strong>.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-xl border border-gray-300 lg:order-first reveal">
+          <img src="https://media.meer.com/attachments/3d1e1ed1584c42f1c4397c3d2a404c16408d7339/store/fill/1090/613/ecf9c42f442fd2db93a1358f8264d30f7b5e112524e927f7333396e78fb9/A-barista-preparing-a-beverage-and-brewing-coffee-with-precision.jpg" alt="Barista preparing a beverage" class="w-full h-auto object-cover">
+          <p class="text-center text-sm text-gray-500 py-3 bg-gray-50">Figure 3: The skilled barista—destination for new coffee technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-white py-12" style="background-color: var(--coffee);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+      <div class="flex flex-col items-center md:items-start mb-4 md:mb-0">
+        <div class="mb-4">
+          <span class="text-xl font-extrabold text-indigo-300">Future</span>
+          <span class="text-xl font-light ml-1">Brew</span>
+        </div>
+        <div class="text-sm text-gray-300 space-y-1">
+          <p>© 2025 Cellular Coffee Research by Joyce Cheung and Google Gemini.</p>
+          <p>MEDD8860 Emerging technologies in STEM education,<br>University of Hong Kong, Faculty of Education.</p>
+        </div>
+      </div>
+      <div class="mt-6 md:mt-0 flex items-center">
+        <!-- Footer logo 40% smaller than previous large version -->
+        <img src="https://i.imgur.com/FxDlNC8.png" alt="University of Hong Kong, Faculty of Education Logo" class="h-[2.5rem] sm:h-[3rem] w-auto">
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS: mobile menu + reveal animations -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById('mobile-menu-button');
+      const menu = document.getElementById('mobile-menu');
+
+      if (button && menu) {
+        button.addEventListener('click', () => {
+          menu.classList.toggle('hidden');
+          const expanded = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        });
+        // Close on link click
+        menu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+            button.setAttribute('aria-expanded', 'false');
+          });
+        });
+      } else {
+        console.error('Mobile menu button or menu element not found.');
+      }
+
+      // Reveal animations
+      const elements = document.querySelectorAll('.reveal');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!('IntersectionObserver' in window) || prefersReduced) {
+        elements.forEach(el => el.classList.add('show'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      elements.forEach(el => io.observe(el));
+    });
+  </script>
+
+
+</body></html>
